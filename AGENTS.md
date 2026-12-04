@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Project rules
+- Image AI calls live in `src/lib/image-ai.server.ts` (default image model, used for both generate and edit); server functions in `image-ai.functions.ts` return `{url, error}` so credit/rate errors show as a friendly message. Why: keep gateway calls server-side and failures recoverable.
+- Text-to-image fires 6 separate single-image calls from the client, one per variation. Why: each photo appears as soon as it is ready and no single request runs too long.
+- `src/generated/**` and `src/ai-gateway.types.ts` are excluded from Oxlint because they are SDK-generated type declarations.

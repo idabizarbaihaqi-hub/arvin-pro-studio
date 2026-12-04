@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GambarKeGambarRouteImport } from './routes/gambar-ke-gambar'
+import { Route as TeksKeGambarRouteImport } from './routes/teks-ke-gambar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GambarKeGambarRoute = GambarKeGambarRouteImport.update({
+  id: '/gambar-ke-gambar',
+  path: '/gambar-ke-gambar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeksKeGambarRoute = TeksKeGambarRouteImport.update({
+  id: '/teks-ke-gambar',
+  path: '/teks-ke-gambar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/gambar-ke-gambar': typeof GambarKeGambarRoute
+  '/teks-ke-gambar': typeof TeksKeGambarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gambar-ke-gambar': typeof GambarKeGambarRoute
+  '/teks-ke-gambar': typeof TeksKeGambarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/gambar-ke-gambar': typeof GambarKeGambarRoute
+  '/teks-ke-gambar': typeof TeksKeGambarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/gambar-ke-gambar' | '/teks-ke-gambar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/gambar-ke-gambar' | '/teks-ke-gambar'
+  id: '__root__' | '/' | '/gambar-ke-gambar' | '/teks-ke-gambar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GambarKeGambarRoute: typeof GambarKeGambarRoute
+  TeksKeGambarRoute: typeof TeksKeGambarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gambar-ke-gambar': {
+      id: '/gambar-ke-gambar'
+      path: '/gambar-ke-gambar'
+      fullPath: '/gambar-ke-gambar'
+      preLoaderRoute: typeof GambarKeGambarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teks-ke-gambar': {
+      id: '/teks-ke-gambar'
+      path: '/teks-ke-gambar'
+      fullPath: '/teks-ke-gambar'
+      preLoaderRoute: typeof TeksKeGambarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GambarKeGambarRoute: GambarKeGambarRoute,
+  TeksKeGambarRoute: TeksKeGambarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
